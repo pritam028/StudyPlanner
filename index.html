@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">✦ Study<span>Mate</span></div>
+
+    <p class="menu-title">MENU</p>
+    <nav>
+      <a class="nav-link active" href="#dashboard">▦ Dashboard</a>
+      <a class="nav-link" href="#subjects">▣ My Subjects</a>
+      <a class="nav-link" href="#schedule">◷ Schedule</a>
+      <a class="nav-link" href="#tasks">✓ Tasks</a>
+      <a class="nav-link" href="#timer">◉ Focus Timer</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile">
+        <div class="avatar">S</div>
+        <div><b>Student</b><small>Study enthusiast</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="dashboard">
+    <header class="topbar">
+      <div>
+        <h2>Dashboard</h2>
+        <p class="muted" id="todayDate"></p>
+      </div>
+      <button class="primary-btn" id="addTaskTop">+ Add New Task</button>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <span class="eyebrow">YOUR LEARNING SPACE</span>
+        <h1>Welcome back, Student! 👋</h1>
+        <p>Keep learning, keep growing. Let's make today productive.</p>
+      </div>
+      <div class="welcome-icon">📚</div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-icon purple">▣</div>
+        <p>Total Subjects</p>
+        <h2 id="subjectCount">4</h2>
+        <small>Active subjects</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue">✓</div>
+        <p>Tasks Completed</p>
+        <h2 id="completedCount">0</h2>
+        <small>Keep it up!</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon pink">◷</div>
+        <p>Pending Tasks</p>
+        <h2 id="pendingCount">0</h2>
+        <small>Things to finish</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange">⚡</div>
+        <p>Study Streak</p>
+        <h2>5 Days</h2>
+        <small>Stay consistent</small>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel" id="schedule">
+        <div class="panel-heading">
+          <div><h3>Today's Schedule</h3><p class="muted">Your planned study sessions</p></div>
+          <span class="tag">Today</span>
+        </div>
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <span class="time">09:00 AM</span>
+            <div class="schedule-info purple-border">
+              <b>Data Structures</b><small>Arrays & Linked Lists · 1 hour</small>
+            </div><span>📘</span>
+          </div>
+          <div class="schedule-item">
+            <span class="time">11:00 AM</span>
+            <div class="schedule-info blue-border">
+              <b>Database Management</b><small>SQL & Normalization · 1 hour</small>
+            </div><span>💻</span>
+          </div>
+          <div class="schedule-item">
+            <span class="time">02:00 PM</span>
+            <div class="schedule-info pink-border">
+              <b>Java Programming</b><small>OOP Concepts · 1.5 hours</small>
+            </div><span>☕</span>
+          </div>
+          <div class="schedule-item">
+            <span class="time">04:00 PM</span>
+            <div class="schedule-info orange-border">
+              <b>Mathematics</b><small>Practice Questions · 1 hour</small>
+            </div><span>📐</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="timer">
+        <div class="panel-heading">
+          <div><h3>Focus Timer</h3><p class="muted">Stay focused, avoid distractions</p></div>
+          <span>🎯</span>
+        </div>
+        <div class="timer-circle">
+          <div>
+            <h1 id="timerDisplay">25:00</h1>
+            <p>FOCUS SESSION</p>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button class="primary-btn" id="startTimer">Start</button>
+          <button class="secondary-btn" id="resetTimer">Reset</button>
+        </div>
+        <p class="timer-note">✦ 25 min focus · 5 min break</p>
+      </section>
+    </div>
+
+    <div class="content-grid lower-grid">
+      <section class="panel" id="subjects">
+        <div class="panel-heading">
+          <div><h3>My Subjects</h3><p class="muted">Track your learning progress</p></div>
+          <span class="tag">4 Subjects</span>
+        </div>
+        <div id="subjectList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><h3>Weekly Activity</h3><p class="muted">Your study hours this week</p></div>
+        </div>
+        <canvas id="studyChart"></canvas>
+      </section>
+    </div>
+
+    <section class="panel tasks-panel" id="tasks">
+      <div class="panel-heading">
+        <div><h3>My Tasks</h3><p class="muted">Manage your study goals</p></div>
+        <button class="primary-btn" id="addTask">+ Add Task</button>
+      </div>
+      <div id="taskList"></div>
+    </section>
+
+    <footer>Made with 💜 for productive students · StudyMate</footer>
+  </main>
+</div>
+
+<div class="modal hidden" id="taskModal">
+  <form class="modal-box" id="taskForm">
+    <h2 id="modalTitle">Add New Task</h2>
+    <label>Task Name</label>
+    <input id="taskName" placeholder="e.g. Complete Java OOP" required>
+    <label>Subject</label>
+    <select id="taskSubject">
+      <option>Java</option>
+      <option>Data Structures</option>
+      <option>DBMS</option>
+      <option>Mathematics</option>
+    </select>
+    <label>Due Date</label>
+    <input type="date" id="taskDate" required>
+    <div class="modal-actions">
+      <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+      <button type="submit" class="primary-btn">Save Task</button>
+    </div>
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
